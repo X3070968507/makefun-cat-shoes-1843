@@ -18,13 +18,33 @@ LINE = (
 MAX_CHARS = 159
 
 
-def main():
-    if not 1 <= len(LINE) <= MAX_CHARS:
+def check_line(text):
+    """Guard the brief: one line, under 160 characters, nothing else."""
+    if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError("excuse must be 1-159 characters")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(LINE)
+    if "\n" in text or text.strip() != text:
+        raise ValueError("excuse must be a single trimmed line")
+    return text
+
+
+def write_entry(path, text):
+    """Write atomically and read back, so a truncated or re-encoded
+    write fails loudly here instead of silently at the gate."""
+    parent = os.path.dirname(path)
+    os.makedirs(parent, exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(text + "\n")
+    os.replace(tmp, path)
+    with open(path, encoding="utf-8") as fh:
+        if fh.read() != text + "\n":
+            raise ValueError("entry.txt readback mismatch")
+
+
+def main():
+    line = check_line(LINE)
+    write_entry("/output/entry.txt", line)
+    print(line)
 
 
 if __name__ == "__main__":
