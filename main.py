@@ -7,10 +7,12 @@ characters) to /output/entry.txt, where the grader reads it.
 
 import os
 
-# First draft: plain and clear, but the joke can land harder.
+# Sharpened: warm shoes she treats as rent, plus last night's treaty --
+# specific details beat a generic cat joke.
 LINE = (
-    "Sorry I'm late, my cat sat on my shoes and refused to move, "
-    "so I had to wait until she decided I could leave."
+    "Sorry, I'll be late — my cat is sitting on my shoes warming them "
+    "like she pays rent, and moving her now would violate the treaty "
+    "we signed last night."
 )
 
 MAX_CHARS = 159
